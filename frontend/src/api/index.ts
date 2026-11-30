@@ -1,6 +1,6 @@
 import axios from 'axios'
 import type {
-  ApiResponse, PaginatedResponse, Hazard, OverviewData,
+  ApiResponse, PaginatedResponse, Hazard, OverviewData, ChemicalMaterialInput, ChemicalMaterial, ChemicalMovement, ChemicalAssessment, ChemicalRisk,
   AreaStatItem, CategoryStatItem, TrendItem, HazardArea, HazardCategory,
   HazardLevel, HazardStatus,
   WorkTicket, WorkTicketStatus, WorkTicketType,
@@ -137,3 +137,18 @@ export const safetyCheckApi = {
 }
 
 export default api
+
+const materials = '/chemical-materials'
+export const chemicalApi = {
+  risks: () => api.get<unknown, ApiResponse<ChemicalRisk[]>>(`${materials}/risk-catalog`),
+  list: (page: number) =>
+    api.get<unknown, ApiResponse<PaginatedResponse<ChemicalMaterial>>>(materials, { params: { page } }),
+  create: (data: ChemicalMaterialInput) => api.post(materials, data),
+  movements: (id: number, page: number) =>
+    api.get<unknown, ApiResponse<PaginatedResponse<ChemicalMovement>>>(`${materials}/${id}/movements`, { params: { page } }),
+  move: (id: number, data: { delta: number; reason: string; revision: number }) =>
+    api.post(`${materials}/${id}/movements`, data),
+  assessments: (id: number, page: number) =>
+    api.get<unknown, ApiResponse<PaginatedResponse<SafetyCheckRecord>>>(`${materials}/${id}/assessments`, { params: { page } }),
+  assess: (id: number, data: ChemicalAssessment) => api.post(`${materials}/${id}/assessments`, data),
+}

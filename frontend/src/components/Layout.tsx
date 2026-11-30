@@ -19,6 +19,7 @@ export default function Layout() {
   const menuItems = [
     { key: '/dashboard', icon: <DashboardOutlined />, label: '仪表盘' },
     { key: '/hazards', icon: <WarningOutlined />, label: '隐患排查' },
+    { key: '/chemical-safety', icon: <SafetyCertificateOutlined />, label: '化学作业安全' },
   ]
 
   return (

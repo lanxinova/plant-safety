@@ -134,3 +134,5 @@ plant-safety/
 ## 持续维护
 
 [开发与验收说明](docs/MAINTENANCE.md)：自动检查、回归测试与演示边界。
+
+化学品登记、库存收发、作业风险与隐患整改的模拟演示见[化学作业安全](docs/CHEMICAL-SAFETY.md)。

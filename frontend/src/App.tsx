@@ -4,6 +4,7 @@ import Layout from './components/Layout'
 import LoginPage from './pages/LoginPage'
 import Dashboard from './pages/Dashboard'
 import HazardList from './pages/HazardList'
+import ChemicalSafety from './pages/ChemicalSafety'
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const token = useAuthStore((s) => s.token)
@@ -26,6 +27,7 @@ export default function App() {
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="hazards" element={<HazardList />} />
+          <Route path="chemical-safety" element={<ChemicalSafety />} />
         </Route>
       </Routes>
     </BrowserRouter>

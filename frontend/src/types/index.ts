@@ -213,3 +213,42 @@ export interface WSEvent {
   payload?: Record<string, unknown>
   ts: string
 }
+
+export interface ChemicalMaterialInput {
+  code: string
+  name: string
+  location: string
+  custodian: string
+  sds_reference: string
+}
+
+export interface ChemicalMaterial extends ChemicalMaterialInput {
+  id: number
+  balance: number
+  revision: number
+  created_by: string
+}
+
+export interface ChemicalMovement {
+  id: number
+  delta: number
+  balance: number
+  actor: string
+  reason: string
+  created_at: string
+}
+
+export interface ChemicalRisk {
+  kind: 'CONTACT' | 'RELEASE' | 'MISIDENTIFICATION'
+  label: string
+  measure: string
+}
+
+export interface ChemicalAssessment {
+  risks: { kind: ChemicalRisk['kind']; control_checked: boolean }[]
+  request_id: string
+  work: string
+  sds_checked: boolean
+  label_checked: boolean
+  authorization_checked: boolean
+}

@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from typing import Optional
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
-from sqlalchemy import func
+from sqlalchemy import func, update
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_db, get_current_user, require_min_role
@@ -14,6 +14,7 @@ from app.models.safety_check import (
     CheckFrequency, CheckPlanStatus, CheckRecordStatus,
 )
 from app.models.hazard import Hazard, HazardArea, HazardLevel, HazardStatus
+from app.models.chemical import ChemicalMaterial
 from app.models.user import User, UserRole
 from app.schemas.safety_check import (
     CheckItemTemplate, CheckResultItem,
@@ -107,6 +108,8 @@ def update_plan(
     p = db.query(SafetyCheckPlan).filter(SafetyCheckPlan.id == plan_id).first()
     if not p:
         raise HTTPException(404, "计划不存在")
+    if db.query(ChemicalMaterial.id).filter_by(plan_id=plan_id).first():
+        raise HTTPException(409, "化学品台账专用计划由系统维护")
     data = payload.model_dump(exclude_unset=True)
     if "area" in data and data["area"]:
         data["area"] = data["area"].value if hasattr(data["area"], "value") else data["area"]
@@ -341,7 +344,12 @@ def convert_to_hazard(
     db.flush()
 
     target["hazard_id"] = h.id
-    r.result_items = json.dumps(items, ensure_ascii=False)
+    linked = db.execute(update(SafetyCheckRecord).where(
+        SafetyCheckRecord.id == r.id, SafetyCheckRecord.result_items == r.result_items,
+    ).values(result_items=json.dumps(items, ensure_ascii=False)))
+    if linked.rowcount != 1:
+        db.rollback()
+        raise HTTPException(409, "检查结果已更新，请刷新核对隐患关联")
     db.commit()
     db.refresh(h)
     db.refresh(r)

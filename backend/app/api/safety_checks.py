@@ -110,6 +110,8 @@ def update_plan(
         raise HTTPException(404, "计划不存在")
     if db.query(ChemicalMaterial.id).filter_by(plan_id=plan_id).first():
         raise HTTPException(409, "化学品台账专用计划由系统维护")
+    if p.description == "[SYSTEM:FUEL-RISK]":
+        raise HTTPException(409, "燃料作业核查专用计划由系统维护")
     data = payload.model_dump(exclude_unset=True)
     if "area" in data and data["area"]:
         data["area"] = data["area"].value if hasattr(data["area"], "value") else data["area"]

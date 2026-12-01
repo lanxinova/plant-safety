@@ -53,7 +53,7 @@ jobs:
       - name: Install application and PostgreSQL dependencies
         run: python -m pip install -r backend/requirements.txt -r backend/requirements-postgres.txt pytest httpx
       - name: Real PostgreSQL and SQLite receipt regressions
-        run: cd backend && python -m pytest tests/test_integration_receipts.py -q
+        run: cd backend && python -m pytest tests/test_integration_receipts.py tests/test_fuel_safety.py -q
   frontend:
     runs-on: ubuntu-latest
     timeout-minutes: 15

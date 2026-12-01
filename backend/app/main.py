@@ -14,7 +14,7 @@ from app.models.ticket import WorkTicket, OperationTicket
 from app.models.safety_check import SafetyCheckPlan, SafetyCheckRecord
 from app.api import (
     auth, hazards, dashboard, integration,
-    work_tickets, operation_tickets, safety_checks, chemical, ws,
+    work_tickets, operation_tickets, safety_checks, chemical, fuel_safety, ws,
 )
 from app.api.deps import hash_password
 
@@ -79,6 +79,7 @@ app.include_router(work_tickets.router)
 app.include_router(operation_tickets.router)
 app.include_router(safety_checks.router)
 app.include_router(chemical.router)
+app.include_router(fuel_safety.router)
 app.include_router(ws.router)
 
 

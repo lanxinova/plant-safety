@@ -8,10 +8,12 @@
 
 ## 业务链路
 
-登记危化品和出入库 → 辨识作业风险并核查措施 → 缺项转隐患 → 整改及复查。
+- 危化品链路：登记危化品和出入库 → 辨识作业风险并核查措施 → 缺项转隐患 → 整改及复查。
+- 燃料作业安全链路：将燃料作业风险及管控措施挂入核查项（含虚构规程条款只读引用） → 记录适用性与现场核查证据 → 未落实措施经确认幂等转为既有隐患单（重复提交仅生成一项） → 整改复核后从措施反查完整整改销号记录。
 
 ## 源码入口
 
+- [backend/app/api/fuel_safety.py](backend/app/api/fuel_safety.py)
 - [backend/app/api/chemical.py](backend/app/api/chemical.py)
 - [backend/app/api/safety_checks.py](backend/app/api/safety_checks.py)
 - [backend/app/api/hazards.py](backend/app/api/hazards.py)
@@ -29,7 +31,7 @@
 
 ```bash
 cd backend
-python -m pytest -q tests/test_chemical_safety.py tests/test_check_hazard_ownership.py tests/test_hazard_deadlines.py
+python -m pytest -q tests/test_fuel_safety.py tests/test_chemical_safety.py tests/test_check_hazard_ownership.py tests/test_hazard_deadlines.py
 ```
 
 界面改动在 `frontend/` 运行 `npm ci && npm run build`。交接时保存实际 SHA、复跑结果与未覆盖边界。演示和验证使用虚构数据。
